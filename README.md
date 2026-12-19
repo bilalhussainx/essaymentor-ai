@@ -1,8 +1,8 @@
 # EssayMentor AI
 
-A production-ready **full-stack application** featuring a 7-agent AI system with RAG (Retrieval-Augmented Generation) for generating personalized college application essays.
+A full-stack prototype that drafts college application essays through a seven-step LangGraph workflow with retrieval (RAG) over a ChromaDB essay store.
 
-Built with **Django REST Framework**, **ReactJS**, **PostgreSQL**, **WebSocket streaming**, **Docker**, and **local LLMs**.
+Built with **Django REST Framework**, **ReactJS**, **PostgreSQL**, **WebSocket streaming**, **Docker**, and **local LLMs** (Ollama).
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
 ![Django](https://img.shields.io/badge/Django-4.2-green?logo=django)
@@ -56,7 +56,6 @@ Built with **Django REST Framework**, **ReactJS**, **PostgreSQL**, **WebSocket s
 | **Docker** | Containerization |
 | **Docker Compose** | Multi-service orchestration |
 | **Nginx** | Reverse proxy & static file serving |
-| **GitHub Actions** | CI/CD pipeline |
 
 ---
 
@@ -119,10 +118,10 @@ Built with **Django REST Framework**, **ReactJS**, **PostgreSQL**, **WebSocket s
 | **Critique** | Provides detailed feedback and suggestions |
 
 ### RAG System
-- **150 successful essays** in vector database
+- **Essay corpus not included** in this repository; add your own under `data/essay_suites/` and load it with `vector_db/sample_loader.py`
 - **384-dimensional embeddings** using sentence-transformers
 - **Semantic search** finds similar essays by meaning, not keywords
-- **25% quality improvement** over non-RAG generation
+- A comparison script (`evaluation/rag_comparison.py`) runs generation with and without retrieval
 
 ### User Management
 - JWT authentication with token refresh
@@ -134,7 +133,9 @@ Built with **Django REST Framework**, **ReactJS**, **PostgreSQL**, **WebSocket s
 
 ## Quick Start
 
-### Option 1: Docker (Recommended)
+### Option 1: Docker
+
+The backend image copies a `data/` directory that is not in the repository. Create it (with your essays) before building.
 
 ```bash
 # Clone the repository
@@ -337,28 +338,10 @@ essaymentor-ai/
 
 ---
 
-## Test Results
+## Tests
 
 ```bash
-python test_rag_system.py
-```
-
-| Test | Description | Status |
-|------|-------------|--------|
-| 1 | Module imports | ✅ Passed |
-| 2 | Embedding generation (384 dims) | ✅ Passed |
-| 3 | ChromaDB operations | ✅ Passed |
-| 4 | Essay parsing (YAML frontmatter) | ✅ Passed |
-| 5 | Database population (150 essays) | ✅ Passed |
-| 6 | RAG retrieval agent | ✅ Passed |
-| 7 | Semantic search | ✅ Passed |
-
-**Result: 7/7 tests passed**
-
-### Embedding Similarity Demo
-```
-"coding journey" vs "programming experience" → 0.827 (Similar!)
-"coding journey" vs "playing basketball"    → 0.246 (Not similar)
+python test_rag_system.py   # embeddings, ChromaDB and retrieval checks; needs an essay corpus
 ```
 
 ---
@@ -395,22 +378,6 @@ CORS_ALLOWED_ORIGINS=http://localhost:3000
 
 ---
 
-## Skills Demonstrated
-
-This project demonstrates proficiency in:
-
-- **Python (Django/DRF)** - REST API development, custom user models, ViewSets, serializers
-- **ReactJS** - Hooks, context, component architecture, TypeScript integration
-- **PostgreSQL** - Database design, JSONField for flexible schemas, migrations
-- **REST APIs** - JWT authentication, pagination, CRUD operations
-- **WebSocket** - Django Channels, real-time streaming, ASGI
-- **AJAX** - Axios interceptors, async/await, error handling
-- **Docker** - Multi-stage builds, docker-compose, service orchestration
-- **Git** - Version control, feature branches
-- **AI/ML** - LangGraph agents, RAG architecture, vector embeddings
-
----
-
 ## License
 
 MIT License
@@ -419,7 +386,4 @@ MIT License
 
 ## Author
 
-**Bilal Hussain**
-Full-Stack Developer | AI/ML Enthusiast
-
-- GitHub: [@bilalhussainx](https://github.com/bilalhussainx)
+Bilal Hussain, full-stack and AI engineer, Toronto. [bilalhussain.dev](https://bilalhussain.dev) | [Upwork](https://www.upwork.com/freelancers/~014bd51899f5fff4db)
